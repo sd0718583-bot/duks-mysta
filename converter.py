@@ -1,48 +1,64 @@
-import tkinter as tk
-from tkinter import messagebox
+from datetime import datetime
 
-# Есептеу функциясы
-def esepteu():
-    san = entry.get()
+count = 0  # Конвертация саны
 
-    # Қате тексеру
-    if san == "":
-        messagebox.showerror("Қате", "Сан енгізіңіз!")
-        return
+while True:
+    print("\n===== КОНВЕРТЕР =====")
+    print("1. Км -> М")
+    print("2. М -> Км")
+    print("3. Кг -> Г")
+    print("4. Г -> Кг")
+    print("5. C -> F")
+    print("6. F -> C")
+    print("0. Шығу")
 
-    try:
-        san = float(san)
-    except:
-        messagebox.showerror("Қате", "Сан енгізіңіз!")
-        return
+    choice = input("Таңдау: ")
 
-    # Есептеу
-    kvadrat = san ** 2
-    kub = san ** 3
+    if choice == "1":
+        km = float(input("Км енгізіңіз: "))
+        result = km * 1000
+        print(f"{km} км = {result} м")
+        count += 1
 
-    # Нәтижені жаңарту
-    result_label.config(
-        text=f"Квадраты: {kvadrat}\nКубы: {kub}"
-    )
+    elif choice == "2":
+        m = float(input("М енгізіңіз: "))
+        result = m / 1000
+        print(f"{m} м = {result} км")
+        count += 1
 
-# Терезе
-window = tk.Tk()
-window.title("Санның квадраты және кубы")  # атауы бар
-window.geometry("320x230")
+    elif choice == "3":
+        kg = float(input("Кг енгізіңіз: "))
+        result = kg * 1000
+        print(f"{kg} кг = {result} г")
+        count += 1
 
-# Жазу
-tk.Label(window, text="Санды енгізіңіз:", font=("Arial", 12)).pack(pady=5)
+    elif choice == "4":
+        g = float(input("Г енгізіңіз: "))
+        result = g / 1000
+        print(f"{g} г = {result} кг")
+        count += 1
 
-# Entry
-entry = tk.Entry(window, font=("Arial", 12), justify="center")
-entry.pack(pady=5)
+    elif choice == "5":
+        c = float(input("°C енгізіңіз: "))
+        result = (c * 9 / 5) + 32
+        print(f"{c}°C = {result}°F")
+        count += 1
 
-# Батырма (бірнеше рет басуға болады)
-tk.Button(window, text="Есептеу", command=esepteu).pack(pady=10)
+    elif choice == "6":
+        f = float(input("°F енгізіңіз: "))
+        result = (f - 32) * 5 / 9
+        print(f"{f}°F = {result:.2f}°C")
+        count += 1
 
-# Нәтиже
-result_label = tk.Label(window, text="Нәтиже:", font=("Arial", 12))
-result_label.pack(pady=10)
+    elif choice == "0":
+        print("\nБағдарлама аяқталды.")
+        print(f"Жалпы орындалған конвертация саны: {count}")
+        break
 
-# Бағдарлама жабылғанша жұмыс істейді
-window.mainloop()
+    else:
+        print("Қате таңдау!")
+        continue
+
+    print("\nКонвертация сәтті аяқталды")
+    print("Уақыты:")
+    print(datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
